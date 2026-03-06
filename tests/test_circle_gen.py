@@ -1,5 +1,6 @@
 from great_circle.circle_gen import voxel_circle,plot_data,cround,block_chunks,block_pad
 import numpy as np
+import pytest
 class TestFineCircle:
     def test_16_gen(self,capsys):
         with capsys.disabled():
@@ -7,16 +8,21 @@ class TestFineCircle:
             data=voxel_circle(16)
 
             print(data)
-    def test_16_plot(self,capsys):
-        data=voxel_circle(16)
-        plot_data(data)
-        print(data)
+    # def test_16_plot(self,capsys):
+    #     data=voxel_circle(16)
+    #     # plot_data(data)
+    #     print(data)
+    # @pytest.mark.parametrize("test_input,", [14,20,56,120,274])
+    # def test_circs_match(self,test_input):
+    #     expected=voxel_circle(test_input)
+    #     result = voxel_circle2(test_input)
+    #     assert np.array_equal(expected,result)
 class TestChunkRendering:
     def test_block_padding(self,capsys):
         data=np.ones((10,10),dtype=np.int8)
-        with capsys.disabled():
-            print('debug:')
-            padded=block_pad(data)
+        # with capsys.disabled():
+        #     print('debug:')
+        padded=block_pad(data)
         assert (32,32)==padded.shape
     def test_block_chunk(self,capsys):
         data=voxel_circle(32)

@@ -34,7 +34,11 @@ types:
             '"RGBA"': rgba_chunk
             '"nTRN"': ntrn_chunk
             '"nSHP"': nshp_chunk
+            '"nGRP"': ngrp_chunk
             '"LAYR"': layr_chunk
+            '"MATL"': matl_chunk
+            '"rOBJ"': robj_chunk
+
       - id: children
         size: children_size
         type: chunk_list
@@ -58,6 +62,24 @@ types:
         type: voxel
         repeat: expr
         repeat-expr: num_voxels
+
+#  frames:
+#    seq:
+#      - id: frame
+#        type: dict
+  layr_chunk:
+    seq:
+      - id: layer_id
+        type: u4
+      - id: layer_attribute
+        type: dict
+      - id: reserved
+        contents: [0xff,0xff,0xff,0xff]
+  chunk_list:
+    seq:
+      - id: chunks
+        type: chunk
+        repeat: eos
   ntrn_chunk:
     seq:
       - id: node_id
@@ -73,35 +95,49 @@ types:
       - id: num_frames
         type: u4
       - id: frames
-        type: frames
-  frames:
-    seq:
-      - id: frame
         type: dict
-                
+        repeat: expr
+        repeat-expr: num_frames
+  ngrp_chunk:
+    seq:
+      - id: node_id
+        type: u4
+      - id: node_attributes
+        type: dict
+      - id: num_child_nodes
+        type: u4
+      - id: child_node_ids
+        type: u4
+        repeat: expr
+        repeat-expr: num_child_nodes
   nshp_chunk:
     seq:
       - id: node_id
         type: u4
       - id: node_attributes
         type: dict
-      - id: model_count
+      - id: num_models
         type: u4
-  layr_chunk:
+      - id: models
+        type: model
+        repeat: expr
+        repeat-expr: num_models
+  model:
     seq:
-      - id: layer_id
+      - id: model_id
         type: u4
-      - id: layer_attribute
+      - id: model_attributes
         type: dict
-      - id: reserved
-        contents: [0xff,0xff,0xff,0xff]
-
-
-  chunk_list:
+  matl_chunk:
     seq:
-      - id: chunks
-        type: chunk
-        repeat: eos
+      - id: material_id
+        type: u4
+      - id: material_properties
+        type: dict
+  robj_chunk:
+    seq:
+      - id: rendering_attributes
+        type: dict
   voxel:
     seq:
       - id: x
@@ -112,14 +148,7 @@ types:
         type: u1
       - id: color_index
         type: u1
-
-  rgba_chunk:
-    seq:
-      - id: colors
-        type: color
-        repeat: expr
-        repeat-expr: 256
-  
+      
   color:
     seq:
       - id: r
@@ -130,11 +159,25 @@ types:
         type: u1
       - id: a
         type: u1
+  rgba_chunk:
+    seq:
+      - id: colors
+        type: color
+        repeat: expr
+        repeat-expr: 256
+  imap_chunk:
+    seq:
+      - id: palette_idx_association
+        type: u4
+        repeat: expr
+        repeat-expr: 256        
+  
+
   dict:
     seq:
       - id: num_pairs
         type: u4
-      - id: entry
+      - id: entries
         type: dict_entry
         repeat: expr
         repeat-expr: num_pairs
@@ -144,14 +187,7 @@ types:
         type: string
       - id: value
         type: string
-  translation:
-    seq:
-      - id: x 
-        type: s4
-      - id: y 
-        type: s4
-      - id: z 
-        type: s4
+         
   string:
     seq:
       - id: buffer_size
