@@ -1,13 +1,14 @@
-from great_circle.vox.handler import (
-    read_vox_file,
-    ChunkWrapper,
-    DictWrapper,
-    Vox,
-    _get_chunks_of_type,
-    VoxWrapper,
-)
-import pytest
 from pathlib import Path
+
+import pytest
+
+from great_circle.vox.handler import (
+    ChunkWrapper,
+    Vox,
+    VoxWrapper,
+    _get_chunks_of_type,
+    read_vox_file,
+)
 
 TAMMAMO_FILE = Path("tests") / "tammamo_141x106x82_1_color.vox"
 THREE_CUBE_FILE = Path("tests") / "3x3x3.vox"
@@ -74,14 +75,17 @@ class TestVoxWrapper:
             root = vw.get_chunk_by_node_id(0)
             print(root)
 
-    def test_tree_print(self,big_wrapper:VoxWrapper, capsys):
+    def test_tree_print(self, big_wrapper: VoxWrapper, capsys):
         # with capsys.disabled():
         big_wrapper.print_scene_graph()
-    def test_transform_stack_gen(self,big_wrapper:VoxWrapper,capsys):
+
+    def test_transform_stack_gen(self, big_wrapper: VoxWrapper, capsys):
         with capsys.disabled():
             print(big_wrapper.model_transforms)
-    def test_adj_vox(self,big_wrapper:VoxWrapper):
+
+    def test_adj_vox(self, big_wrapper: VoxWrapper):
         big_wrapper._get_adjusted_data_for_model(1)
+
     # def test_version(self,big_wrapper:VoxWrapper,capsys):
     #     with capsys.disabled():
     #         print()

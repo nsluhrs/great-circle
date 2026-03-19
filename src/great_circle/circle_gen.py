@@ -1,9 +1,8 @@
-import matplotlib.pyplot as plt
-import numpy as np
+from functools import cache
 from itertools import product
 
-
-from functools import cache
+import matplotlib.pyplot as plt
+import numpy as np
 
 
 def dist(x, y):
@@ -13,7 +12,8 @@ def dist(x, y):
 def fill(x, y, radius):
     return dist(x, y) <= radius
 
-'''
+
+"""
 def voxel_circle(diameter=16): 
     r=diameter/2 centers=np.arange(diameter)-r+0.5 
     xv,yv=np.meshgrid(centers,centers, indexing='xy') 
@@ -24,7 +24,9 @@ def voxel_circle(diameter=16):
         y=centers[iy] 
         data[ix,iy]=int(fill(x,y,r)) 
     return data
-'''
+"""
+
+
 @cache
 def voxel_circle(diameter=16):
 
@@ -54,10 +56,12 @@ def plot_data(data):
     plt.grid(which="major")
     # plt.grid('both')
     plt.show()
-def simple_data_plot(data,show=False,ax=None):
+
+
+def simple_data_plot(data, show=False, ax=None):
     r = data.shape[0] / 2
     if ax is None:
-        ax=plt.gca()
+        ax = plt.gca()
     major_ticks = np.arange(-data.shape[0] // 2, data.shape[0] // 2, 16)
     minor_ticks = np.arange(-data.shape[0] // 2, data.shape[0] // 2, 1)
     plt.imshow(data, extent=[-r, r, -r, r], interpolation="none")
@@ -69,7 +73,8 @@ def simple_data_plot(data,show=False,ax=None):
     # plt.grid('both')
     if show:
         plt.show()
-    
+
+
 def block_pad(data, block_center=False):
     start_shape = data.shape
     xshape = start_shape[0]
