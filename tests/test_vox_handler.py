@@ -57,7 +57,7 @@ class TestChunkWrapper:
         #     print()
         #     print(repr(cw))
 
-    def test_repr_xyzi_chunk(self, XYZI_chunk, capsys):
+    def test_repr_xyzi_chunk(self, XYZI_chunk):
         cw = ChunkWrapper(XYZI_chunk)
         # with capsys.disabled():
         #     print()
@@ -70,18 +70,18 @@ class TestChunkWrapper:
 
 class TestVoxWrapper:
     def test_get_node_ids(self, capsys):
-        with capsys.disabled():
-            vw = VoxWrapper(TAMMA_BIG_FILE)
-            root = vw.get_chunk_by_node_id(0)
-            print(root)
+        
+        vw = VoxWrapper(TAMMA_BIG_FILE)
+        root = vw.get_chunk_by_node_id(0)
+        print(root)
 
     def test_tree_print(self, big_wrapper: VoxWrapper, capsys):
         # with capsys.disabled():
         big_wrapper.print_scene_graph()
 
     def test_transform_stack_gen(self, big_wrapper: VoxWrapper, capsys):
-        with capsys.disabled():
-            print(big_wrapper.model_transforms)
+    
+        print(big_wrapper.model_transforms)
 
     def test_adj_vox(self, big_wrapper: VoxWrapper):
         big_wrapper._get_adjusted_data_for_model(1)

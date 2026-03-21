@@ -1,3 +1,5 @@
+from typing import Literal
+
 from kaitaistruct import ReadWriteKaitaiStruct
 
 from great_circle.vox.vox import Vox
@@ -7,7 +9,9 @@ from .sizing import get_size
 
 
 def gen_chunk(
-    chunk_id: str,
+    chunk_id: Literal[
+        "SIZE", "XYZI", "RGBA", "nTRN", "nSHP", "nGRP", "LAYR", "MATL", "rOBJ"
+    ],
     content: None | ReadWriteKaitaiStruct = None,
     children: None | list[ReadWriteKaitaiStruct] | Vox.ChunkList = None,
 ):

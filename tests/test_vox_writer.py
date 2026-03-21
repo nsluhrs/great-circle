@@ -6,7 +6,6 @@ import numpy as np
 import pytest
 from kaitaistruct import KaitaiStream
 
-from great_circle.vox.preprocessor import gen_chunks_from_raw
 from great_circle.vox.writer.chunk import gen_chunk
 from great_circle.vox.writer.chunk_content import (
     gen_nGRP_content,
@@ -22,29 +21,11 @@ from great_circle.vox.writer.comps import (
     gen_string,
 )
 from great_circle.vox.writer.file import gen_vox
+from great_circle.vox.writer.pre import gen_chunks_from_raw
 from great_circle.vox.writer.sizing import get_size
 
 
 # from kaitaistruct
-@pytest.fixture
-def full_chunks():
-    data = loads(Path("tests/chunk_data_sample.json").read_text())
-    return [np.array(c) for c in data]
-
-
-@pytest.fixture
-def chunk_data(full_chunks):
-    return full_chunks[0]
-
-
-@pytest.fixture
-def offset_vals():
-    return loads(Path("tests/offset_data_sample.json").read_text())
-
-
-@pytest.fixture
-def full_array():
-    return np.load("tests/raw_shelled.npy", allow_pickle=True)
 
 
 @pytest.fixture
@@ -58,7 +39,7 @@ def root_vox():
 class TestChunkGen:
     def test_chunk_values(self, chunk_data, full_array):
 
-        chunks, offsets = gen_chunks_from_raw(full_array)
+        chunks, offsets = gen_chunks_from_raw(full_array,32)
         assert np.allclose(chunk_data, chunks[0])
 
 
