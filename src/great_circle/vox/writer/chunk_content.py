@@ -53,6 +53,7 @@ def gen_XYZI_content(chunk_data, parent: None | ReadWriteKaitaiStruct = None):
         vox.z, vox.x, vox.y, vox.color_index = point
         voxels.append(vox)
         vox._parent = xyzi
+        vox._check()
 
     xyzi.num_voxels = len(voxels)
     xyzi.voxels = voxels
@@ -154,6 +155,7 @@ def gen_nSHP_content(node_id, model_id, parent: None | ReadWriteKaitaiStruct = N
     nSHP.num_models = 1
     nSHP.models = [gen_model(model_id, parent=nSHP)]
     nSHP._parent = parent
+    nSHP._check()
     return nSHP
 
 

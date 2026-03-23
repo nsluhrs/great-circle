@@ -13,7 +13,7 @@ def get_size(struct: ReadWriteKaitaiStruct, guess=None):
         case Vox.Chunk():
             return 4 * 3 + struct.content_size + struct.children_size
         case Vox.SizeChunk():
-            return 12
+            return 3 * 4
         case Vox.RgbaChunk():
             return 4 * 256
         case Vox.ChunkList():
@@ -33,11 +33,12 @@ def get_size(struct: ReadWriteKaitaiStruct, guess=None):
             # node_id,child_node_id,layer_id,num_frames
             return (
                 4  # node_id
-                + 4  # child_node
+                + get_size(struct.node_attributes)
+                + 4  # reserved
+                + 4  # child_node_id
                 + 4  # layer_id
                 + 4  # num_frames
-                + get_size(struct.node_attributes)
-                + get_size(struct.frames)
+                + sum(get_size(frame) for frame in struct.frames)
             )
         case Vox.NgrpChunk():
             return (
@@ -45,6 +46,13 @@ def get_size(struct: ReadWriteKaitaiStruct, guess=None):
                 + 4  # num_child_nodes
                 + 4 * struct.num_child_nodes
                 + get_size(struct.node_attributes)
+            )
+        case Vox.NshpChunk():
+            return (
+                4
+                + get_size(struct.node_attributes)
+                + 4
+                + sum(get_size(model) for model in struct.models)
             )
         case Vox():
             return 4 + 4 + get_size(struct.main)

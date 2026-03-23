@@ -2,6 +2,9 @@ import itertools
 
 import numpy as np
 
+from .chunk import gen_chunk
+from .chunk_content import gen_XYZI_content
+
 
 def gen_chunks_from_raw(raw: np.typing.ArrayLike, chunk_size=0x40):
     chunk_size = chunk_size
@@ -30,3 +33,10 @@ def gen_chunks_from_raw(raw: np.typing.ArrayLike, chunk_size=0x40):
                 ]
             )
     return chunks, chunk_offsets
+
+
+def XYZI_from_np(data: np.typing.ArrayLike):
+    where = np.argwhere(data)
+    chunk_data = [list(pos) + [data[pos[0], pos[1], pos[2]]] for pos in where]
+    content = gen_XYZI_content(chunk_data=chunk_data)
+    return gen_chunk("XYZI", content)

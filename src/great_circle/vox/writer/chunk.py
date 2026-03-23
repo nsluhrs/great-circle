@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Literal, Optional
 
 from kaitaistruct import ReadWriteKaitaiStruct
 
@@ -12,9 +12,9 @@ def gen_chunk(
     chunk_id: Literal[
         "SIZE", "XYZI", "RGBA", "nTRN", "nSHP", "nGRP", "LAYR", "MATL", "rOBJ"
     ],
-    content: None | ReadWriteKaitaiStruct = None,
-    children: None | list[ReadWriteKaitaiStruct] | Vox.ChunkList = None,
-):
+    content: Optional[ReadWriteKaitaiStruct] = None,
+    children: Optional[list[ReadWriteKaitaiStruct] | Vox.ChunkList] = None,
+) -> Vox.Chunk:
     chunk = Vox.Chunk()
     chunk.chunk_id = chunk_id
     if content is not None:

@@ -29,8 +29,10 @@ def gen_dict_entry(key: str, value: str, parent: None | ReadWriteKaitaiStruct = 
     de = Vox.DictEntry()
     de.key = gen_string(key)
     de.key._parent = de
+    de.key._check()
     de.value = gen_string(value)
     de.value._parent = de
+    de.value._check()
     de._parent = parent
     de._check()
     return de
@@ -62,4 +64,5 @@ def gen_model(model_id, parent: None | ReadWriteKaitaiStruct = None):
     model.model_id = model_id
     model.model_attributes = gen_dict(parent=model)
     model._parent = parent
+    model._check()
     return model
